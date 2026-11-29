@@ -1,6 +1,6 @@
 # Python設計
 
-この資料はPython実装だけを対象とする。業務要求、ユースケース、状態遷移、データ契約、API契約は `references/common/design.md` で先に確定する。HTML、CSS、JavaScriptの設計は `plain-html-css-javascript.md` を別途使用する。
+この資料はPython実装だけを対象とする。業務要求、ユースケース、状態遷移、データ契約、API契約はここでは決めない。未確定なら先に仕様と設計を決める (`0-spec-driven-development`)。HTML、CSS、JavaScriptの設計は `html.md`、`css.md`、`javascript.md` を別途使用する。
 
 ## 1. 環境固定
 
@@ -74,7 +74,19 @@ tests/
 - 状態を取得できない場合は「不明」として区別し、正常扱いしない。
 - 実行環境の判定はFactoryかcomposition rootに集約する。
 
-## 8. テスト
+## 8. 落とし穴
+
+- 可変の既定引数は定義時に一度だけ作られる。`None` を既定にして関数内で生成する。ループ内のlambda/関数は変数を実行時に参照する。値を固定するなら既定引数か `functools.partial` を使う。
+- `[[0] * n] * m` は同じ行を共有する。内包表記で作る。反復中のlist/dictは要素を増減しない。
+- `is` は `None` など同一性の判定に使い、値の比較は `==` にする。floatは `math.isclose`、10進の厳密計算は文字列から作る `Decimal` にする。aware/naiveの日時を混ぜない。UTC現在時刻は `datetime.now(timezone.utc)` (`utcnow()` は3.12で非推奨)。
+- テキストの `open` は `encoding` を明示する (省略時の既定は版と環境で変わる)。`csv` は `newline=""` を指定する。
+- `with sqlite3.connect(...)` はcommit/rollbackだけで接続を閉じない。`close()` する。
+- `assert` は `-O` で除去されるため入力検証に使わない。信頼できないデータに `pickle`、`eval` を使わず、PyYAMLは `safe_load` にする。外部入力を含むコマンドは `shell=True` を避けて引数リストで渡し、`timeout` と戻り値の確認を付ける。
+- asyncio: `create_task` の戻り値は参照を保持する。`async def` 内の同期ブロッキング処理は `asyncio.to_thread` (3.9以降) 等へ逃がし、`CancelledError` は握りつぶさない。
+- `x += 1` は原子的と仮定しない。`multiprocessing` を使う入口は `if __name__ == "__main__":` で守る (開始方式はOSと版で異なる)。
+- 標準ライブラリや依存と同名のファイル (`logging.py` 等) を作らない。
+
+## 9. テスト
 
 - pure domain、service、repository、adapter contractの順でテストする。
 - `pytest` 等の採用は既存構成を優先する。
@@ -83,6 +95,6 @@ tests/
 - 回帰テストでは戻り値だけでなくDB、副作用、例外、ログを確認する。
 - 自動テストの成功と、対象の実行環境での確認を区別する。
 
-## 9. Git管理
+## 10. Git管理
 
-共通の `references/common/git-and-gitignore.md` を適用し、`__pycache__/`、仮想環境、coverage、実DB、ログを除外する。`pyproject.toml`、採用したロックファイル、migration、テスト、設定例は追跡する。
+`__pycache__/`、仮想環境、coverage、実DB、ログを除外する。`pyproject.toml`、採用したロックファイル、migration、テスト、設定例は追跡する。

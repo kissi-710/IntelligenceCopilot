@@ -2,7 +2,7 @@
 import argparse, json, re
 from collections import defaultdict
 from pathlib import Path
-ID_RE=re.compile(r'\b(?:BR|FR|NFR|REQ|ENV|TEST|DEC|ADR|UC)-?\d+\b',re.I)
+ID_RE=re.compile(r'(?<![A-Za-z0-9_])(?:(?:BR|FR|NFR|REQ|ENV|TEST|DEC|ADR|UC|CON)-?|T-)\d+(?![A-Za-z0-9_])',re.I)
 TODO_RE=re.compile(r'\b(?:TODO|TBD|FIXME)\b|未決|要確認',re.I)
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('project_root'); ap.add_argument('--output',required=True); a=ap.parse_args(); root=Path(a.project_root).resolve()
