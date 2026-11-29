@@ -62,7 +62,7 @@
 - スキルは必要なときだけ読み込まれる。常に守らせる規則は `AGENT.md` にも書く。
 - `name` と `description` の字数制限は、確認したページに記載がない。
 
-詳しいまとめ (対応ファイル形式、実行環境、追加手順) は `docs/declarative-agent-skills.md`。
+詳しいまとめ (対応ファイル形式、実行環境、追加手順) は `docs/declarative-agent-skills.md`。宣言型エージェント全体 (指示の書き方、マニフェスト v1.9、作成手段、公開) は `docs/declarative-agents.md` (2026-11-30 確認)。
 
 出典:
 - https://learn.microsoft.com/en-us/plugins/declarative-agent-skills (2026-11-28 確認)
@@ -90,7 +90,8 @@ IntelligenceCopilot/
 ├─ .gitignore
 ├─ docs/
 │  ├─ skill-spec.md                # スキルの共通仕様
-│  └─ declarative-agent-skills.md  # 公式ドキュメントのまとめ
+│  ├─ declarative-agents.md        # 宣言型エージェント全体のまとめ
+│  └─ declarative-agent-skills.md  # スキルのまとめ
 ├─ skills/           # 有効なスキルだけを置く
 │  └─ <name>/
 │     ├─ SKILL.md      # 手順の本体

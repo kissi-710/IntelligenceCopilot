@@ -10,7 +10,7 @@ Microsoft 365 Copilot の宣言型エージェントを、コーディング専�
 |------|------|
 | [AGENT.md](AGENT.md) | エージェントの指示欄に貼る内容。スキルの選び方と共通ルール |
 | [skills/](skills/) | スキル本体 |
-| [docs/](docs/) | スキルの共通仕様と、公式ドキュメントのまとめ |
+| [docs/](docs/) | スキルの共通仕様と、公式ドキュメントのまとめ ([宣言型エージェント](docs/declarative-agents.md) / [スキル](docs/declarative-agent-skills.md)) |
 | [CLAUDE.md](CLAUDE.md) | 開発に使う Claude Code 向けの作業指示 |
 
 ## スキル

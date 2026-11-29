@@ -59,7 +59,7 @@
 
 ### Agent Builder
 
-完成した ZIP をアップロードするか、説明文からスキルを作る。詳しい手順は [別ページ](https://learn.microsoft.com/en-us/plugins/agent-builder-add-skills) (今回は未読)。
+完成した ZIP をアップロードするか、説明文からスキルを作る。手順は Configure → Skills → Add ([declarative-agents.md](declarative-agents.md) の 4 節。[公式ページ](https://learn.microsoft.com/en-us/plugins/agent-builder-add-skills) は 2026-11-30 に確認)。
 
 ### Agents Toolkit
 
@@ -95,9 +95,10 @@ atk provision --env local
 - `name` と `description` の字数や命名の規則 (WIQD プラグインでは、名前をフォルダ名と一致させる)
 - どのスキルを選ぶかの仕組みと、ファイルを読む順番
 - `SKILL.md` からリソースやスクリプトを参照する書き方
-- マニフェストにスキルを登録する記述の例
 - 長い会話の履歴の扱い
 - トラブルシューティング
+
+マニフェストへの登録方法は 2026-11-30 に確認した ([declarative-agents.md](declarative-agents.md) の 5 節)。
 
 ## 9. このプロジェクトへの影響 (ここからは Claude の考察)
 
