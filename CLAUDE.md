@@ -83,6 +83,11 @@
 - `archive/` 直下の `AGENT.md`、`docs/`、`skills/` は、対象外にした 6 スキル (`research` / `digest` / `natural-style` / `writing` / `slides` / `review`) と、方針転換前の `AGENT.md`、`skill-spec.md`。
 - 仕様駆動開発の参照されていない 25 ファイルは `archive/sdd/detached/unreferenced/` にある (うち 2 テンプレートは複製して戻した)。`archive/sdd/spec-driven-development.zip` は古い内容。
 - 2026-11-30 に、remote に上げる準備として `sdd/` を `archive/sdd/` へ移し、`README.md` と `.gitignore` を追加した。push は未実施。
+- 2026-11-30 に、ユーザー指示で Claude の plan mode 相当の「前提と計画 (PLAN)」挙動を全スキルに入れた (版・環境の認識ミスと認識齟齬を減らし、設計・デバッグ・リファクタで自己判断させない狙い)。止まる条件は「版・実行環境が未確認」または「選択肢がある判断」のどちらか (自明なら止めない。軽量モードと単純な質問は対象外)。前提ブロック (確認できた事実／推測している前提[要確認]／足りない情報／やろうとしている計画／決めてほしい選択) を出して承認を得てから進む。権威は常時ルールとして `AGENT.md` に置き、詳細は `0-spec-driven-development/references/common/assumptions-and-plan.md`、他5スキルは入口に一文を入れて `AGENT.md` の書式を指す (STATE ブロックと同じ分散方式。スキルは別梱包で他スキルのファイルを参照できないため)。AGENT.md は 5,473 / 8,000 字。
+- 2026-11-30 に、`skill-creator` 等の実在スキルを参考に指示の質を上げた。(1) 全6スキルの絶対規則/絶対原則に短い「なぜ」を追加 (ルールとゲートは残したまま、弱いモデルの遵守力と応用力を上げる狙い。見本は 1-web-design)。(2) `1-web-design` の `distinctive.md`§4 (配色・書体=S3) と `checks.md` の典型表 (レイアウト・内容=S5) の重複をレーン分割で解消。(3) `0-spec-driven-development` の description に口語トリガー例を追加 (他5つにある「作って」系が無かった穴)。(4) 6スキルのルーティング点検 (トリガー評価の軽量版) を `docs/routing-evals.md` に作成 (実機で投げて誤ルーティングを洗う。自動実行は不可)。
+- 2026-11-30 に、ユーザー指示で中身 (そもそもの内容) の事実性を点検した。言語資料は python/powershell/rust/typescript と `design.md`・`checks.md` のWCAG数値を精査し、正確と確認 (版の主張も公式照合: PowerShell `$PSNativeCommandUseErrorActionPreference` 既定 `$false`・7.4 追加は正しい、Rust edition 2024=1.85・panic abort 1.81、TS `satisfies` 4.9 等)。未精査は c/css/html/javascript/react/vue/batch/vba と Power Platform 3種 (power-apps/automate/bi。DAX・Power Fx・Power Query は変化が速く要照合)。
+- 2026-11-30 に、ユーザー指示で「ブラッシュアップする仕組み」を既存スキルに追加した (新スキルは作らず、ゲートで強制)。見た目側は `1-web-design` に `references/distinctive.md` (量産AIデザイン回避・処理の重さの見極め・デザイン方針・汎用デフォルト点検 D1〜D6) を足し、S3 を承認前のゲートにした (絶対規則6・checks.md の C3・セルフチェックも更新)。根幹側は `0-spec-driven-development` に `references/common/design-review.md` (観点 Q1〜Q9: 境界/結合/データ整合/失敗時/並行/過剰設計の排除/縫い目/検証可能性/NFR裏付け) を足し、S4 の G2 承認前に設計レビューを必須化した。指針は実在の `artifact-design` スキルから蒸留。実機未検証。これで `1-web-design` の `references/` は 4 ファイル (目安 1〜3 を超過するが許容)。
+- 2026-11-30 に、ユーザー指示で別系統の `copilot` フォルダの「いいところ」を取り込んだ。`tools/` に 3 スクリプトを追加 (`validate_skill.py`: Copilot 制約の自動検証、`--all` でエージェント全体の ≤8 スキル・≤350 ファイル・AGENT.md ≤8000 字も検査 / `package_skill.py`: ZIP・`.zip.pptx` 梱包 / `build_m365_package.py`: 無料版 Copilot Chat 用に AGENT.md→instructions.txt と references→`.txt` ナレッジを生成)。6 スキルは検証合格。長い会話の「引き継ぎバトン」は方針通り `=== STATE ===` に吸収し、STATE へ `使用中の言語資料:` 行を追加、再開は「新しい会話の先頭に貼る+列挙ファイルを貼り直す」運用を明文化した (AGENT.md・chat-harness.md・skill-spec.md・5 スキルの SKILL.md を同期)。
 
 ## フォルダ構成
 
@@ -102,10 +107,17 @@ IntelligenceCopilot/
 │     ├─ SKILL.md      # 手順の本体
 │     ├─ references/   # 詳細手順
 │     ├─ assets/       # テンプレート (必要な場合)
-│     └─ scripts/      # 補助スクリプト (必要な場合)
+│     └─ scripts/      # スキル実行時の補助スクリプト (必要な場合)
+├─ tools/            # リポジトリ開発用スクリプト (スキルには同梱しない)
+│  ├─ validate_skill.py       # スキル/エージェントを Copilot 制約で検証
+│  ├─ package_skill.py        # スキルを ZIP / .zip.pptx 化
+│  └─ build_m365_package.py   # 無料版 Copilot Chat 用の配布一式を生成
+├─ dist/             # 生成物 (Git 管理外)
 └─ archive/          # 過去の開発資料 (Git 管理外)
    └─ sdd/              # 仕様駆動開発の旧資料と変更前の控え
 ```
+
+`skills/<name>/scripts/` はスキルがチャットで案内する実行時スクリプト (利用者の案件を調べる)。`tools/` は本リポジトリのスキルを作る側のツールで、スキルには同梱せず配布にも含めない。
 
 ## 作業ルール
 
