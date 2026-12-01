@@ -9,6 +9,7 @@ Microsoft 365 Copilot の宣言型エージェントを、コンセプトごと�
 | エージェント | 内容 |
 |--------------|------|
 | [コーディング専用](agents/coding/README.md) | 仕様駆動開発を中心にしたコーディング支援 |
+| [ビジネス資料作成](agents/business-materials/README.md) | PowerPoint、Excel、Word、Markdown、インフォグラフの資料作成 (作成中) |
 
 ## 構成
 
