@@ -1,6 +1,6 @@
 # 情報設計と部品 (S2・S4)
 
-`label for`、`aria-current`、`role` 等の属性名はHTMLの記法。JSX/Vueでの綴り (`htmlFor`、`className`、イベント名のキャメルケース、`v-bind`/`v-on`) は `3-language-knowledge` の `react.md`・`vue.md` を使う。
+`label for`、`aria-current`、`role` 等の属性名はHTMLの記法。JSXは `htmlFor`・`className`・キャメルケースのイベント名、Vueは `v-bind`/`v-on` の省略形 (`:`/`@`) に綴りが変わる。詳しい書き方は `3-language-knowledge` を併用する (使えなければ参照していないと報告する)。
 
 ## 情報設計
 

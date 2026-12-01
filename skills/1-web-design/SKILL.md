@@ -90,7 +90,7 @@ description: Web ページと画面のデザインを、要件確認→情報設
 
 内容を優先順に並べ、主な操作を最初に決める。レイアウト型を判定表で選び、狭い幅と広い幅の並びをテキストの枠図で示す。必要な状態 (空、読込中、エラー、成功など) を列挙する。
 
-移行モードでは、旧要素・イベント・副作用・フォーカス・タイマー・エラー・CSSセレクターの対応表を作る (`3-language-knowledge` の `react.md`・`vue.md` の移行向けの記述を参照)。業務ロジックや状態管理に変更が要る差分が見つかったら `0-spec-driven-development` に渡す。
+移行モードでは、旧要素・イベント・副作用・フォーカス・タイマー・エラー・CSSセレクターの対応表を作る。詳しい移行手順は `3-language-knowledge` を併用する (使えなければ参照していないと報告する)。業務ロジックや状態管理に変更が要る差分が見つかったら `0-spec-driven-development` に渡す。
 
 ### S3 デザイン方針 — `references/tokens.md` と `references/distinctive.md`
 
@@ -103,12 +103,12 @@ description: Web ページと画面のデザインを、要件確認→情報設
 ### S4 実装 — `references/tokens.md` と `references/components.md`
 
 - 出力形式はS3で決めた技術に従う。既定 (指定なし・新規): React/tsx。既存がVueならVue、既存が素のHTML/CSSならそれに合わせる。移行モードはS2の対応表どおりに変換する。
-- React/tsx・Vueを書くときは `3-language-knowledge` の `react.md`・`vue.md` (スタイリング手法を含む) と `css.md` を併用し、属性名・イベント名・スタイル適用方法はそちらに従う。
+- React/tsx・Vueを書くときは `3-language-knowledge` を併用する (使えなければ参照していないと報告する)。属性名はJSXで `className`・`htmlFor`、Vueで `class`・`for`。イベント名はJSXでキャメルケース (`onClick` 等)、Vueで `@click` 等の省略形。スタイル適用方法は既存構成に合わせる。
 - 素のHTML/CSSを選ぶときは、外部のCDN、フォント、ライブラリに頼らない。既存の構成があれば合わせる。
 - 意味に合う要素・コンポーネントを使い、狭い幅から書く。
-- トークンの値はCSS変数、または `react.md`・`vue.md` が示す手法 (CSS Modules、scoped CSS等) で適用する。JavaScript/スクリプトは最小限にとどめる。
+- トークンの値はCSS変数、またはCSS Modules・scoped CSS等の既存手法で適用する。JavaScript/スクリプトは最小限にとどめる。
 - 新規は全文。大きい既存ファイルは、置換前と置換後を示す。ファイルを作成できなければチャットに出し、作成したと言わない。
-- 読み手が理解しやすいコメントを付ける (基準は AGENT.md、詳細は `0-spec-driven-development` の `readable-code.md`)。
+- 読み手が理解しやすいコメントを付ける (基準は `AGENT.md` の「全回答の品質基準」)。
 
 ### S5 点検 — `references/checks.md`
 

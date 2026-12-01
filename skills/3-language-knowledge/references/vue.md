@@ -78,7 +78,7 @@
 
 ## 10. スタイリング
 
-- 配色・文字・余白の値決定は `1-web-design` の `tokens.md`、部品の構成は `components.md` に従う (値自体は変えない)。
+- 配色・文字・余白の値、部品の構成は `1-web-design` を併用する (値自体は変えない。使えなければ参照していないと報告する)。
 - 手法は既存構成を優先する。追加依存のない `<style scoped>` を既定候補とし、CSS Modules (`<style module>`)、Tailwind等は既存構成があれば合わせる。
 - クラスは `class`、条件付きは `:class="{ active: isActive }"` や配列構文。インラインは `:style="{ color: 'red' }"`。
 - イベントは `v-on:click` の省略形 `@click`。属性結合は `v-bind:href` の省略形 `:href`。
