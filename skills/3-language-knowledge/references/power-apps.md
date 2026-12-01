@@ -44,7 +44,7 @@ IfError(
 
 ## 5. 性能と委任
 
-- 委任できない式は、先頭の 500 件 (Data row limit。設定の上限は 10,000) だけをローカル処理する。大きいデータでは結果が誤る。上限の引き上げを解決策にしない。テストでは Data row limit を 1 にして、委任漏れを見つける。
+- 委任できない式は、先頭の 500 件 (Data row limit。既定 500、設定で 1〜10,000 に変更可) だけをローカル処理する。大きいデータでは結果が誤る。上限の引き上げを解決策にしない。テストでは Data row limit を 1 にして、委任漏れを見つける。
 - 式の一部でも委任できないと、式全体が委任されない。
 - 主な委任不可: `FirstN`、`Last`、`LastN`、`Choices`、`Concat`、`GroupBy`、`Ungroup`、`Collect`、`ClearCollect`。`Filter` 内の列に対する `If`、`*`、`/`、`Mid`、`Len`、`Lower`、`Upper` も不可。
 - `Filter`、`LookUp`、`Search`、`Sort`、集計の可否はデータソースごとに異なる。コネクタの公式の委任表を確認する。

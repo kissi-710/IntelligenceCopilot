@@ -6,12 +6,14 @@
 
 | No. | name | 担当 | 担当しない (行き先) |
 |----|------|------|---------------------|
-| 1 | `0-spec-driven-development` | 仕様の決定、コードの作成・設計、機能追加、移行、技術の確認、開発の文書 | 点検 (`2-code-review`)、構造の整理 (`4-refactoring`)、不具合の調査 (`5-troubleshooting`)、画面のデザイン (`1-web-design`) |
-| 2 | `1-web-design` | Web ページと画面のデザイン (情報設計、配色、文字、余白、レスポンシブ、アクセシビリティ、HTML/CSS)、デザインの点検 | 機能開発 (`0-spec-driven-development`)、不具合の修正 (`5-troubleshooting`) |
-| 3 | `2-code-review` | コードと差分の点検、重大度と判定、再点検 | 指摘の修正 (内容に応じた各スキル) |
+| 1 | `0-spec-driven-development` | 仕様の決定、コードの作成・設計、機能追加、移行、技術の確認、開発の文書 | 点検 (`2-code-review`)、構造の整理 (`4-refactoring`)、不具合の調査 (`5-troubleshooting`)、画面のデザイン (`1-web-design`)、本格的なテスト作成 (`6-test-authoring`) |
+| 2 | `1-web-design` | Web ページと画面のデザイン (情報設計、配色、文字、余白、レスポンシブ、アクセシビリティ、HTML/CSS・React/tsx・Vue)、デザインの点検 | 機能開発 (`0-spec-driven-development`)、不具合の修正 (`5-troubleshooting`) |
+| 3 | `2-code-review` | コードと差分の点検、重大度と判定、再点検 | 指摘の修正 (内容に応じた各スキル)、本格的な脅威分析・CWE分類 (`7-security-review`) |
 | 4 | `3-language-knowledge` | 言語と技術ごとの作法。他のスキルと併用する | 仕様と開発の手順 (`0-spec-driven-development`) |
-| 5 | `4-refactoring` | 振る舞いを変えない構造の整理 | 機能の変更 (`0-spec-driven-development`)、不具合の修正 (`5-troubleshooting`) |
-| 6 | `5-troubleshooting` | エラーと異常な動作の原因調査、最小の修正、再発防止 | 仕様の変更 (`0-spec-driven-development`)、不具合のない点検 (`2-code-review`) |
+| 5 | `4-refactoring` | 振る舞いを変えない構造の整理 | 機能の変更 (`0-spec-driven-development`)、不具合の修正 (`5-troubleshooting`)、本格的なテスト作成 (`6-test-authoring`) |
+| 6 | `5-troubleshooting` | エラーと異常な動作の原因調査、最小の修正、再発防止 | 仕様の変更 (`0-spec-driven-development`)、不具合のない点検 (`2-code-review`)、不具合のない構造的な問題の整理 (`4-refactoring`)、本格的なテスト作成 (`6-test-authoring`) |
+| 7 | `6-test-authoring` | テストの設計・作成、実行方法の整備、結果の判定 | 仕様の決定 (`0-spec-driven-development`)、原因不明の不具合調査 (`5-troubleshooting`)、存在チェックだけの点検 (`2-code-review`) |
+| 8 | `7-security-review` | 脅威分類ごとの本格的な脆弱性レビュー | 指摘の修正 (内容に応じた各スキル)、安全設計の決定 (`0-spec-driven-development`)、通常点検 (`2-code-review`) |
 
 言語の知識は `3-language-knowledge` にだけ置く。
 
@@ -47,13 +49,16 @@
 - 報告は成果物を出した返答に必ず付ける。見出しは固定し、書くことがない項目は「なし」。必須項目: 作った・変えたもの / 根拠・出どころ / 確認状況 (確認済・未確認) / 次にすること。スキル固有の項目を足す。
 - 長い作業は、次の状態ブロック (全スキル共通の 1 種類) で中断・再開・受け渡しをする。承認の後、作業 1 件の完了時、中断時に出す。新しい会話への移行を勧めるのは作業の完了時だけ。会話の長さの検知には頼らない。
 - 会話にない情報は思い出して補わず、状態ブロックか現在の内容を求める。常時の規則は `AGENT.md` にも置く。
-- 状態ブロックの項目を変えるときは、`AGENT.md`、全スキルの `SKILL.md`、仕様駆動開発の `chat-harness.md` を同時に直す。
+- 設計・デバッグ・リファクタ等の前に、版・実行環境が未確認か選択肢がある判断のときは、前提ブロック (PLAN) を出して確認を得る。自己判断で版や方針を確定しない。承認は上の「承認は『OK』…」と同じ基準を使い、得るまで次に進まない。曖昧な返答・無回答は承認ではなく、推奨案を「仮」で進めつつ確定を促す。権威は `AGENT.md` の「前提と計画 (PLAN)」、詳細は仕様駆動開発の `assumptions-and-plan.md`。軽量モードと単純な質問は対象外。
+- 状態ブロックや前提ブロックの項目を変えるときは、`AGENT.md`、関係する `SKILL.md`、仕様駆動開発の `chat-harness.md` / `assumptions-and-plan.md` を同時に直す。
 
 ```
 === STATE ===
 目的 (最初の依頼の原文):
 制約・やらないこと:
 現在地: (スキル名とステップ、承認済みのゲート)
+前提の確認: (承認済み／未承認／対象外)
+使用中の言語資料: (3-language-knowledge のどの言語ファイルか。なければ「なし」)
 決定したこと:
 完了 / 作業中 / 次:
 試して失敗した方法:

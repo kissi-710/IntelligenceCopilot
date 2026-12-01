@@ -11,6 +11,7 @@ Microsoft 365 Copilot の宣言型エージェントを、コーディング専�
 | [AGENT.md](AGENT.md) | エージェントの指示欄に貼る内容。スキルの選び方と共通ルール |
 | [skills/](skills/) | スキル本体 |
 | [docs/](docs/) | スキルの共通仕様と、公式ドキュメントのまとめ ([宣言型エージェント](docs/declarative-agents.md) / [スキル](docs/declarative-agent-skills.md)) |
+| [tools/](tools/) | 開発用スクリプト (スキル検証・ZIP 梱包・無料版 Copilot Chat 用の配布一式の生成) |
 | [ISSUE.md](ISSUE.md) | 点検で出た課題と対応状況 |
 | [CLAUDE.md](CLAUDE.md) | 開発に使う Claude Code 向けの作業指示 |
 
@@ -34,6 +35,19 @@ Microsoft 365 Copilot の宣言型エージェントを、コーディング専�
 
 制限や手順の詳細は [docs/declarative-agent-skills.md](docs/declarative-agent-skills.md) を参照してください。
 
+無料版の Copilot Chat (Agent Builder) 向けには、指示欄の本文とナレッジ (`.txt`) の一式を生成できます。
+
+```
+python tools/build_m365_package.py   # dist/m365-copilot-agent/ に生成
+```
+
 ## 開発
 
 スキルを追加・変更するときは [docs/skill-spec.md](docs/skill-spec.md) に従い、`AGENT.md` と仕様の一覧も更新します。
+
+載せる前の検証と梱包:
+
+```
+python tools/validate_skill.py --all skills            # 6 スキル + エージェント全体の制約を検査
+python tools/package_skill.py --all skills --pptx      # 各スキルを dist/ に ZIP (.zip.pptx) 化
+```

@@ -75,3 +75,12 @@
 ## 9. Git管理
 
 `javascript.md` と `typescript.md` に従う。生成先は実際のビルド設定を確認して除外する。
+
+## 10. スタイリング
+
+- 配色・文字・余白の値、部品の構成は `1-web-design` を併用する (値自体は変えない。使えなければ参照していないと報告する)。
+- 手法は既存構成を優先する。追加依存のない `<style scoped>` を既定候補とし、CSS Modules (`<style module>`)、Tailwind等は既存構成があれば合わせる。
+- クラスは `class`、条件付きは `:class="{ active: isActive }"` や配列構文。インラインは `:style="{ color: 'red' }"`。
+- イベントは `v-on:click` の省略形 `@click`。属性結合は `v-bind:href` の省略形 `:href`。
+- トークンのCSS変数は `<style>` 内でそのまま `var(--primary)` を使える (テンプレートは生のCSSのため変換不要)。
+- 子コンポーネントへのスタイル透過は `scoped` では `:deep()` (7節の落とし穴と同じ制約)。

@@ -75,3 +75,12 @@
 ## 9. Git管理
 
 `javascript.md` と `typescript.md` に従う。フレームワークの生成先は、実際の設定を確認して除外する。
+
+## 10. スタイリング
+
+- 配色・文字・余白の値、部品の構成は `1-web-design` を併用する (値自体は変えない。使えなければ参照していないと報告する)。
+- 手法は既存構成を優先する: CSS Modules、styled-components/Emotion等のCSS-in-JS、Tailwind、プレーンCSSのimportのいずれか。未確認の新規は、追加依存のないCSS Modulesか素のCSS importを既定候補とし、新しい外部ライブラリの追加は前提ブロックで確認する。
+- JSXの属性名は `className` (`class` でない)、`htmlFor` (`label for` でない)。インラインスタイルはオブジェクト (`style={{ color: 'red' }}`)。
+- イベント名はキャメルケース (`onClick`、`onChange`、`onSubmit`) で、値は関数参照 (7節の落とし穴を参照)。
+- `aria-*`、`data-*` はHTMLと同じ綴りで渡せる。
+- CSS変数 (トークン) は `style={{ '--primary': '#...' }}` で渡すか、グローバルCSSで定義してクラス名で参照する。
