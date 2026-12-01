@@ -16,4 +16,5 @@ Microsoft 365 Copilot の宣言型エージェントを、コンセプトごと�
 |------|------|
 | [agents/](agents/) | エージェントごとの指示、スキル、仕様 |
 | [docs/](docs/) | 公式ドキュメントのまとめ ([宣言型エージェント](docs/declarative-agents.md) / [スキル](docs/declarative-agent-skills.md)) |
+| `tools/` | 全エージェント共通の開発ツール (追加した場合) |
 | [CLAUDE.md](CLAUDE.md) | 開発に使う Claude Code 向けの作業指示 |
