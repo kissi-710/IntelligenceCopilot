@@ -58,3 +58,20 @@
 ## 8. Git管理
 
 `tsconfig*.json`、手書きの `.d.ts`、ロックファイルは追跡する。`outDir` の出力や `*.tsbuildinfo` などの生成物は除外する。その他は `javascript.md` に従う。
+
+## 9. 段階的移行 (JS→TS)
+
+既存JSを一括で書き換えず、`allowJs`・`checkJs` で共存させながら段階的に型を足す。移行対象ファイルと依存関係の対応表を先に作る (`react.md` のUI移行の対応表と同様)。
+
+- 共存設定: `tsconfig.json` に `allowJs: true`、`checkJs: true` を設定する。移行済みのファイルだけ `.ts`/`.tsx` に改名する。未移行ファイルの誤検出は `// @ts-nocheck` で一時的に止め、移行が済んだら外す。
+- strict系フラグは一度に有効化せず、下の順で段階的に導入し、各段階のエラーを解消してから次に進む。`tsc --showConfig` で現在有効な項目を確認し、途中で無効化を後退させない。
+
+| 順 | 設定 | 検出される内容 |
+|----|------|----------------|
+| 1 | `noImplicitAny` | 型注釈のない暗黙の `any` |
+| 2 | `strictNullChecks` | `null`/`undefined` の未処理 |
+| 3 | `strictFunctionTypes`・`strictPropertyInitialization` | 関数の型の不整合、未初期化のクラスプロパティ |
+| 4 | `strict: true` | 残りを含め一括で有効化 (最終段) |
+
+- `any` は経由点、`unknown` で止める。Before: `function parse(data) { return data.value }`。After: `function parse(data: unknown) { if (data && typeof data === 'object' && 'value' in data) return (data as { value: unknown }).value; throw new Error('invalid') }`。`any` のまま残すとエラーを隠したことと変わらない。
+- 型定義のない依存: `@types/<package>` があれば追加する。なければ `.d.ts` に `declare module '<package>'` で使う部分だけ最小限の型を書く。全APIの網羅は不要。

@@ -1,5 +1,7 @@
 # 情報設計と部品 (S2・S4)
 
+`label for`、`aria-current`、`role` 等の属性名はHTMLの記法。JSX/Vueでの綴り (`htmlFor`、`className`、イベント名のキャメルケース、`v-bind`/`v-on`) は `3-language-knowledge` の `react.md`・`vue.md` を使う。
+
 ## 情報設計
 
 1. 内容を「判断や操作に必須 / あると役立つ / なくてよい」に分け、なくてよいものは載せない。
