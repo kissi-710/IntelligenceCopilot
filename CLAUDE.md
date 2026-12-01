@@ -9,6 +9,7 @@ Microsoft 365 Copilot の**宣言型エージェント**を、コンセプトご
 | エージェント | フォルダ | 個別の指示 |
 |--------------|----------|------------|
 | コーディング専用 | `agents/coding/` | [agents/coding/CLAUDE.md](agents/coding/CLAUDE.md) |
+| ビジネス資料作成 (作成中) | `agents/business-materials/` | [agents/business-materials/CLAUDE.md](agents/business-materials/CLAUDE.md) |
 
 エージェントのファイルを扱う前に、そのフォルダの `CLAUDE.md` を読む。
 
