@@ -65,7 +65,7 @@ description: コードを書く・設計する依頼を、docs、決定事項、
 
 ### S2 競合解決 — `references/common/document-governance.md`
 
-文書が正本を明示していなければ、次の順で優先する: 現在の指示と承認済み決定 → 決定記録・変更要求 → 仕様と受け入れ条件 → 対象領域の設計書 → テストと契約 → コード・ログで確認した現行動作 → 古い文書やラフ。低影響の競合は仮定、影響、確認方法を記録して進める。コードを無断で仕様扱いしない。
+文書が正本を明示していなければ、次の順で優先する: 現在の指示と承認済み決定 → 決定記録・変更要求 → 仕様と受け入れ条件 → 対象領域の設計書 → テストと契約 → コード・ログで確認した現行動作 → 古い文書やラフ。低影響の競合は仮定、影響、確認方法を記録して進める。コードを無断で仕様扱いしない。文書の新規作成・更新・陳腐化・削除/統合/分割の基準は `references/common/document-governance.md` の「文書のライフサイクル」。
 
 ### S3 仕様 — `references/common/specification-and-decisions.md`
 
@@ -100,7 +100,7 @@ description: コードを書く・設計する依頼を、docs、決定事項、
 
 ### S7 同期と完了
 
-`assets/traceability-matrix-template.md` で要求から実装、テスト、証拠を追う。原点と成果を見比べる。文書の差分を反映する (`scripts/check_docs.py <root> --output <path>` を補助に使える)。Git を使う場合は `references/common/git-and-gitignore.md`。
+`assets/traceability-matrix-template.md` で要求から実装、テスト、証拠を追う。原点と成果を見比べる。文書の差分を反映する (`scripts/check_docs.py <root> --output <path>` を補助に使える)。Git を使う場合は `references/common/git-and-gitignore.md`。陳腐化した文書の削除・統合・分割・非推奨化の判断は `references/common/document-governance.md`。
 
 ## 確認必須
 

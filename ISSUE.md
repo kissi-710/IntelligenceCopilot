@@ -32,6 +32,7 @@
 | M10 | `file-transfer.md` | zip の安全な展開手順が仕様駆動開発にしかない | 要点を他のスキルに最小限で写す | 確認済 | 未対応 |
 | M11 | `AGENT.md` | Web アプリ作成で HTML/CSS の持ち主が曖昧 | 画面の成果を設計に取り込む手順か、順序の変更 | 確認済 | 未対応 |
 | M12 | `2-code-review`、`4-refactoring` の `description` | 「確認して」「整理して」が広すぎる | 対象を「コード」と明記する | 推測 | 未対応 |
+| M13 | `document-governance.md`、`2-code-review`・`4-refactoring`・`6-test-authoring`・`7-security-review` の `SKILL.md` | 文書ライフサイクル (版付け・陳腐化判定・削除/統合/分割) の規則が `spec-driven-workflow.md` の付録扱いにしかなく、他スキルの成果物 (指摘表・計画書・テスト設計書) には陳腐化トリガーがない | `document-governance.md` に「文書のライフサイクル」節と版・アーカイブの付け方を追記し、`0-spec-driven-development/SKILL.md` の S2・S7 から参照する。4 スキルに成果物固有の陳腐化トリガーを追記する | 確認済 | 対応済 (実機未検証) |
 
 ## 低
 
